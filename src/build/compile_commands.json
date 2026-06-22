@@ -1,0 +1,8 @@
+[
+{
+  "directory": "/home/azeturk810/Documents/raylib/ChessGame/src/build",
+  "command": "/usr/sbin/c++   -g -std=gnu++20 -o CMakeFiles/game.dir/main.cpp.o -c /home/azeturk810/Documents/raylib/ChessGame/src/main.cpp",
+  "file": "/home/azeturk810/Documents/raylib/ChessGame/src/main.cpp",
+  "output": "CMakeFiles/game.dir/main.cpp.o"
+}
+]
