@@ -1,10 +1,6 @@
 CMakeFiles/game.dir/main.cpp.o: \
  /home/azeturk810/Documents/raylib/ChessGame/src/main.cpp \
- /usr/include/stdc-predef.h \
- /home/azeturk810/Documents/raylib/ChessGame/src/globs.hpp \
- /usr/include/raylib.h \
- /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/include/stdarg.h \
- /usr/include/c++/16.1.1/string \
+ /usr/include/stdc-predef.h /usr/include/c++/16.1.1/string \
  /usr/include/c++/16.1.1/bits/requires_hosted.h \
  /usr/include/c++/16.1.1/x86_64-pc-linux-gnu/bits/c++config.h \
  /usr/include/c++/16.1.1/x86_64-pc-linux-gnu/bits/os_defines.h \
@@ -22,6 +18,7 @@ CMakeFiles/game.dir/main.cpp.o: \
  /usr/include/wchar.h /usr/include/bits/libc-header-start.h \
  /usr/include/bits/floatn.h /usr/include/bits/floatn-common.h \
  /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/include/stddef.h \
+ /usr/lib/gcc/x86_64-pc-linux-gnu/16.1.1/include/stdarg.h \
  /usr/include/bits/wchar.h /usr/include/bits/types/wint_t.h \
  /usr/include/bits/types/mbstate_t.h \
  /usr/include/bits/types/__mbstate_t.h /usr/include/bits/types/__FILE.h \
@@ -113,8 +110,10 @@ CMakeFiles/game.dir/main.cpp.o: \
  /usr/include/c++/16.1.1/bits/uses_allocator.h \
  /usr/include/c++/16.1.1/bits/uses_allocator_args.h \
  /usr/include/c++/16.1.1/tuple /usr/include/c++/16.1.1/bits/invoke.h \
- /usr/include/c++/16.1.1/bits/ranges_util.h /usr/include/c++/16.1.1/ctime \
- /usr/include/time.h /usr/include/bits/time.h /usr/include/bits/timex.h \
+ /usr/include/c++/16.1.1/bits/ranges_util.h \
+ /home/azeturk810/Documents/raylib/ChessGame/src/globs.hpp \
+ /usr/include/raylib.h /usr/include/c++/16.1.1/ctime /usr/include/time.h \
+ /usr/include/bits/time.h /usr/include/bits/timex.h \
  /usr/include/bits/types/struct_tm.h \
  /usr/include/bits/types/struct_itimerspec.h /usr/include/raygui.h \
  /usr/include/raylib.h /usr/include/c++/16.1.1/stdlib.h \

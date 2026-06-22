@@ -1,5 +1,5 @@
 #pragma once
- 
+
 #include <raylib.h>
 #include <string>
 #define ROWS 8
@@ -10,6 +10,7 @@ constexpr int padding = 100;
 constexpr int boardWidth = screenWidth - padding * 2, boardHeight = screenHeight - padding * 2;
 
 constexpr int cellWidth = boardWidth / COLS, cellHeight = boardHeight / ROWS;
+
 
 enum GameState {
     START,
@@ -29,4 +30,3 @@ struct Cell {
     }
 };
 void StartGuiDraw(GameState &state, int &level);
-
