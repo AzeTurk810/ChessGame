@@ -25,13 +25,13 @@
 			{
 				"command" : 0,
 				"file" : 0,
-				"line" : 15,
+				"line" : 17,
 				"parent" : 0
 			},
 			{
 				"command" : 1,
 				"file" : 0,
-				"line" : 18,
+				"line" : 20,
 				"parent" : 0
 			}
 		]
@@ -78,6 +78,11 @@
 				"backtrace" : 2,
 				"fragment" : "-lraylib",
 				"role" : "libraries"
+			},
+			{
+				"backtrace" : 2,
+				"fragment" : "-lenet",
+				"role" : "libraries"
 			}
 		],
 		"language" : "CXX"
@@ -87,6 +92,10 @@
 		{
 			"backtrace" : 2,
 			"fragment" : "raylib"
+		},
+		{
+			"backtrace" : 2,
+			"fragment" : "enet"
 		}
 	],
 	"name" : "game",

@@ -1,11 +1,12 @@
 #pragma once
+#include <cstdio>
 #include <string>
 #define RAYGUI_IMPLEMENTATION
-#include "globs.hpp"
+#include "inc/globs.hpp"
 #include <cstdlib>
 #include <ctime>
 #include <raygui.h>
-#include <raylib.h>
+#include <enet/enet.h>
 
 Color BlackCellColor = BROWN;
 Color WhiteCellColour = WHITE;
@@ -15,12 +16,16 @@ inline void ResetGame(void);
 inline void DrawIndexs(void);
 Cell grid[COLS][ROWS];
 
-int main() {
+int main(int argc, char ** argv) {
     srand(time(0));
 
     InitWindow(screenWidth, screenHeight, "Raylib ChessGame");
     InitAudioDevice();
     SetTargetFPS(60);
+    if (enet_initialize() != 0) {
+        fprintf(stderr, "An error occured while intializing Enet\n");
+        return EXIT_FAILURE;
+    }
     ResetGame();
     /// Every Frame
     while (!WindowShouldClose()) {
@@ -30,6 +35,7 @@ int main() {
     }
     CloseAudioDevice();
     CloseWindow();
+    enet_deinitialize();
     return 0;
 }
 

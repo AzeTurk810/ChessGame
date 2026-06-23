@@ -1,1 +1,1 @@
-/usr/sbin/c++ -g -Wl,--dependency-file=CMakeFiles/game.dir/link.d CMakeFiles/game.dir/main.cpp.o -o /home/azeturk810/Documents/raylib/ChessGame/game  -lraylib
+/usr/sbin/c++ -g -Wl,--dependency-file=CMakeFiles/game.dir/link.d CMakeFiles/game.dir/main.cpp.o -o /home/azeturk810/Documents/raylib/ChessGame/game  -lraylib -lenet
