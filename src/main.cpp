@@ -1,5 +1,9 @@
+/*
+ * Hi this is project for fun, I would REALLY LIKED after SAT and AP's to develop a GOOD games
+ */
 #include <raylib.h>
 
+#include <algorithm>
 #include <cassert>
 #include <cstdio>
 #include <iostream>
@@ -19,11 +23,22 @@ tTheme currentTheme;
 std::string HOME_DIR = "./";
 Color BlackCellColor = BROWN;
 Color WhiteCellColour = WHITE;
+CurrentMove currentTurn = white;
+struct Point {
+    int x, y;
+};
+
+Point selecetCell = {-1, -1};
 
 inline void Draw(void);
 inline void ResetGame(void);
 inline void DrawIndexs(void);
+inline bool IndexIsValid(int i, int j);
+inline void Select(int i, int j);
+inline void MovePiece(int i, int j);
+inline void DrawSelected();
 inline std::string FINDDIR(std::string dir);
+Sound move1;
 Cell grid[COLS][ROWS];
 
 int main(int argc, char** argv) {
@@ -98,6 +113,12 @@ int main(int argc, char** argv) {
         assert(FileExists(path.c_str()) && "Error: Black queen image file not found!");
         currentTheme.blackQueen = LoadTexture(path.c_str());
     }
+    {  /// 1Move
+        std::string path = FINDDIR((std::string) "resources/sounds/" + "1move_1.mp3");
+        assert(FileExists(path.c_str()) && "Error: Black queen image file not found!");
+        move1 = LoadSound(path.c_str());
+    }
+    currentTheme.Selected = BLUE;
     currentTheme.Background = BLANK;
     client client;
     client.clientInitilaze();
@@ -106,8 +127,17 @@ int main(int argc, char** argv) {
     while (!WindowShouldClose()) {
         BeginDrawing();
         Draw();
+        if (IsMouseButtonPressed(MOUSE_BUTTON_LEFT)) {
+            Vector2 mPos = GetMousePosition();
+            int indexI = (mPos.x - padding) / cellWidth;
+            int indexJ = (mPos.y - padding) / cellHeight;
+            if (IndexIsValid(indexI, indexJ)) {
+                Select(indexI, indexJ);
+            }
+        }
         EndDrawing();
     }
+    UnloadSound(move1);
     CloseAudioDevice();
     CloseWindow();
     client.clientRemove();
@@ -124,6 +154,7 @@ inline void Draw(void) {
         }
     }
     DrawIndexs();
+    DrawSelected();
 }
 
 inline void initGrid(void) {
@@ -180,4 +211,44 @@ inline void ResetGame(void) {
 
 std::string FINDDIR(std::string dir) {
     return (std::string(HOME_DIR) + dir);
+}
+
+bool IndexIsValid(int i, int j) {
+    return std::min(i, j) >= 0 && std::max(i, j) < COLS;
+}
+
+inline void Select(int i, int j) {
+    if (grid[i][j].piece == 1 && selecetCell.x == -1)
+        return;
+    if (currentTurn == white && grid[i][j].piece > 7 && selecetCell.x == -1)
+        return;
+    if (currentTurn == black && grid[i][j].piece < 8 && selecetCell.x == -1)
+        return;
+    Point nxt = {(int)i, (int)j};
+    if (nxt.x == selecetCell.x && nxt.y == selecetCell.y) {
+        selecetCell = {(int)-1, (int)-1};
+        return;
+    }
+    if (selecetCell.x == -1) {
+        selecetCell = nxt;
+    } else {
+        MovePiece(i, j);
+        selecetCell = {(int)-1, (int)-1};
+    }
+}
+
+inline void MovePiece(int i, int j) {
+    assert(selecetCell.x != -1);
+    grid[i][j].piece = grid[selecetCell.x][selecetCell.y].piece;
+    grid[selecetCell.x][selecetCell.y].piece = 1;
+    PlaySound(move1);
+    currentTurn = (currentTurn == white ? black : white);
+}
+
+inline void DrawSelected() {
+    if (selecetCell.x == -1)
+        return;
+    int i = padding + selecetCell.x * cellWidth;
+    int j = padding + selecetCell.y * cellHeight;
+    DrawRectangle(i, j, cellWidth, cellHeight, currentTheme.Selected);
 }

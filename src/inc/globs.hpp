@@ -12,6 +12,10 @@ constexpr int boardWidth = screenWidth - padding * 2, boardHeight = screenHeight
 
 constexpr int cellWidth = boardWidth / COLS, cellHeight = boardHeight / ROWS;
 
+enum CurrentMove {
+    white,
+    black
+};
 
 enum GameState {
     START,

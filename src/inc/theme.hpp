@@ -2,6 +2,7 @@
 struct tTheme {
     Color Background;
     Color Numbers;
+    Color Selected;
     Texture2D whiteBackground;
     Texture2D blackBackground;
     Texture2D whitePawn;
