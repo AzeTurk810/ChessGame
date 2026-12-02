@@ -1,0 +1,1 @@
+/usr/sbin/c++ -g -Wl,--dependency-file=CMakeFiles/serverexec.dir/link.d CMakeFiles/serverexec.dir/server.cpp.o -o /home/azeturk810/Documents/raylib/ChessGame/serverexec  -lraylib -lenet

@@ -10,6 +10,8 @@ pkg_check_modules(ENET REQUIRED libenet)
 
 
 file(GLOB SOURCES
+    main.cpp 
+    board.cpp
     *.cpp
     *.c
 )
@@ -20,7 +22,6 @@ target_include_directories(game PRIVATE ${RAYLIB_INCLUDE_DIRS} ${ENET_INCLUDE_DI
 target_link_libraries(game PRIVATE ${RAYLIB_LIBRARIES} ${ENET_LIBRARIES})
 target_link_directories(game PRIVATE ${RAYLIB_LIBRARY_DIRS} ${ENET_LIBRARY_DIRS})
 
-# ✅ executable -> project root
 set_target_properties(game PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY ${CMAKE_CURRENT_LIST_DIR}/..
 )

@@ -1,0 +1,8 @@
+[
+{
+  "directory": "/home/azeturk810/Documents/raylib/ChessGame/server/build",
+  "command": "/usr/sbin/c++   -g -std=gnu++17 -o CMakeFiles/serverexec.dir/server.cpp.o -c /home/azeturk810/Documents/raylib/ChessGame/server/server.cpp",
+  "file": "/home/azeturk810/Documents/raylib/ChessGame/server/server.cpp",
+  "output": "CMakeFiles/serverexec.dir/server.cpp.o"
+}
+]

@@ -1,5 +1,6 @@
 #pragma once
 
+#include "theme.hpp"
 #include <raylib.h>
 #include <string>
 #define ROWS 8
@@ -21,12 +22,10 @@ enum GameState {
 
 struct Cell {
     int i, j;
-    std::string piece;
+    int piece;
     bool isFree;
     Color color;
-
-    void DrawCell(void) {
-        DrawRectangle(i * cellWidth + padding, j * cellHeight + padding, cellWidth, cellHeight, color);
-    }
 };
+void DrawBoard(tTheme currentTheme);
+void DrawPiece(int curpiece, int x, int y, tTheme currentTheme);
 void StartGuiDraw(GameState &state, int &level);

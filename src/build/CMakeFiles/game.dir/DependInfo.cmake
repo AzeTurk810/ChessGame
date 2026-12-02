@@ -8,6 +8,8 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
+  "/home/azeturk810/Documents/raylib/ChessGame/src/board.cpp" "CMakeFiles/game.dir/board.cpp.o" "gcc" "CMakeFiles/game.dir/board.cpp.o.d"
+  "/home/azeturk810/Documents/raylib/ChessGame/src/client.cpp" "CMakeFiles/game.dir/client.cpp.o" "gcc" "CMakeFiles/game.dir/client.cpp.o.d"
   "/home/azeturk810/Documents/raylib/ChessGame/src/main.cpp" "CMakeFiles/game.dir/main.cpp.o" "gcc" "CMakeFiles/game.dir/main.cpp.o.d"
   "" "/home/azeturk810/Documents/raylib/ChessGame/game" "gcc" "CMakeFiles/game.dir/link.d"
   )

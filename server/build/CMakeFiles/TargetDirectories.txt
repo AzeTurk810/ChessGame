@@ -1,0 +1,3 @@
+/home/azeturk810/Documents/raylib/ChessGame/server/build/CMakeFiles/serverexec.dir
+/home/azeturk810/Documents/raylib/ChessGame/server/build/CMakeFiles/edit_cache.dir
+/home/azeturk810/Documents/raylib/ChessGame/server/build/CMakeFiles/rebuild_cache.dir
